@@ -1,0 +1,15 @@
+<%= form_with model: entry do |form| %>
+  <% if form.object.errors.any? %>
+    <p class="error"><%= form.object.errors.full_messages.first %></p>
+  <% end %>
+
+  <div>
+    <%#= form.label :created_at %>
+    <%#= form.date_field :created_at %>
+    <%= form.label :mood_score %>
+    <%= form.number_field :mood_score, in: 1..10 %>
+  </div>
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

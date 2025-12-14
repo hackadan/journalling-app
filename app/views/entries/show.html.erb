@@ -1,0 +1,10 @@
+<h1>Journal Entry</h1>
+<div>
+  <p> Mood Score: </p>
+  <%= @entry.mood_score %>
+</div>
+
+<%= link_to "Update", edit_entry_path %>
+<%= link_to "Back", entries_path %>
+<%= button_to "Delete", @entry, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+
