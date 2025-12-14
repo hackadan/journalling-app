@@ -16,6 +16,9 @@
     <%= form.number_field :activity_score, in: 1..10 %>
     <%= form.label :accomplishment_score %>
     <%= form.number_field :accomplishment_score, in: 1..10 %>
+
+    <%= form.label :journal_entry %>
+    <%= form.rich_textarea :journal_entry %>
   </div>
   <div>
     <%= form.submit %>

@@ -1,9 +1,9 @@
-<h1>Entries</h1>
+<h1>My Journal</h1>
 
 <div id="entries">
   <% @entries.each do |entry| %>
     <div>
-      <%= link_to entry.created_at.strftime("%a %b %e"), entry_path(entry.id) %>
+      <%= link_to entry.created_at.strftime("%a %b %e %T"), entry_path(entry.id) %>
     </div>
   <% end %>
   <%= link_to "New Journal Entry", new_entry_path %>

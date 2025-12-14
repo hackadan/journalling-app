@@ -38,6 +38,6 @@ class EntriesController < ApplicationController
     end
 
     def entry_params
-      params.expect(entry: [ :mood_score ])
+      params.expect(entry: [ :mood_score, :sleep_score, :food_score, :activity_score, :accomplishment_score, :journal_entry])
     end
 end
