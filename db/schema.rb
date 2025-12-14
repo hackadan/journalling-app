@@ -10,10 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_13_204148) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_14_150000) do
   create_table "entries", force: :cascade do |t|
+    t.float "accomplishment_score", default: 1.0
+    t.float "activity_score", default: 1.0
     t.datetime "created_at", null: false
-    t.integer "mood_score"
+    t.float "food_score", default: 1.0
+    t.float "mood_score", default: 1.0
+    t.float "sleep_score", default: 1.0
     t.datetime "updated_at", null: false
   end
 end

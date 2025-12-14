@@ -8,6 +8,14 @@
     <%#= form.date_field :created_at %>
     <%= form.label :mood_score %>
     <%= form.number_field :mood_score, in: 1..10 %>
+    <%= form.label :sleep_score %>
+    <%= form.number_field :sleep_score, in: 1..10 %>
+    <%= form.label :food_score %>
+    <%= form.number_field :food_score, in: 1..10 %>
+    <%= form.label :activity_score %>
+    <%= form.number_field :activity_score, in: 1..10 %>
+    <%= form.label :accomplishment_score %>
+    <%= form.number_field :accomplishment_score, in: 1..10 %>
   </div>
   <div>
     <%= form.submit %>

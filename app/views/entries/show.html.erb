@@ -1,7 +1,11 @@
 <h1>Journal Entry</h1>
 <div>
-  <p> Mood Score: </p>
-  <%= @entry.mood_score %>
+  <p> Mood Score: <%= @entry.mood_score %></p>
+  <p> Sleep Score: <%= @entry.sleep_score %></p>
+  <p> Food Score: <%= @entry.food_score %></p>
+  <p> Activity Score: <%= @entry.activity_score %></p>
+  <p> Accomplishment Score: <%= @entry.accomplishment_score %></p>
+
 </div>
 
 <%= link_to "Update", edit_entry_path %>
