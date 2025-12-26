@@ -1,0 +1,4 @@
+<%= @registered_tracker.keyword %>
+<%= link_to "Back", registered_trackers_path %>
+<%= link_to "Edit", edit_registered_tracker_path %>
+<%= button_to "Delete", @registered_tracker, method: :delete, data: { turbo_confirm: "Are you sure?" } %>

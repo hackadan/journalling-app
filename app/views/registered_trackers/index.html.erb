@@ -1,0 +1,11 @@
+<h1>RegisteredTracker#index</h1>
+<div id="registered_trackers">
+  <% @registered_trackers.each do |registered_tracker| %>
+    <div>
+      <p><%= link_to registered_tracker.keyword, registered_tracker_path(registered_tracker.id) %></p>
+    </div>
+  <% end %>
+
+</div>
+<%= link_to "Register New Tracker", new_registered_tracker_path %>
+<%= link_to "Entries", entries_path %>
