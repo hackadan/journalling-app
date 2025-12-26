@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @active_tracker %>
+
+<div>
+  <%= link_to "Edit this active tracker", edit_active_tracker_path(@active_tracker) %> |
+  <%= link_to "Back to active trackers", active_trackers_path %>
+
+  <%= button_to "Destroy this active tracker", @active_tracker, method: :delete %>
+</div>

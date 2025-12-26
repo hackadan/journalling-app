@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Active trackers" %>
+
+<h1>Active trackers</h1>
+
+<div id="active_trackers">
+  <% @active_trackers.each do |active_tracker| %>
+    <%= render active_tracker %>
+    <p>
+      <%= link_to "#{active_tracker.entry.created_at}, #{active_tracker.registered_tracker.keyword}", active_tracker %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New active tracker", new_active_tracker_path %>
+  <%= link_to "Back to journal entries", entries_path %>

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing active tracker" %>
+
+<h1>Editing active tracker</h1>
+
+<%= render "form", active_tracker: @active_tracker %>
+
+<br>
+
+<div>
+  <%= link_to "Show this active tracker", @active_tracker %> |
+  <%= link_to "Back to active trackers", active_trackers_path %>
+</div>
