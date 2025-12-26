@@ -4,23 +4,18 @@
   <% end %>
 
   <div>
-    <%#= form.label :created_at %>
-    <%#= form.date_field :created_at %>
-    <%= form.label :mood_score %>
-    <%= form.number_field :mood_score, in: 1..10 %>
-    <%= form.label :sleep_score %>
-    <%= form.number_field :sleep_score, in: 1..10 %>
-    <%= form.label :food_score %>
-    <%= form.number_field :food_score, in: 1..10 %>
-    <%= form.label :activity_score %>
-    <%= form.number_field :activity_score, in: 1..10 %>
-    <%= form.label :accomplishment_score %>
-    <%= form.number_field :accomplishment_score, in: 1..10 %>
+
 
     <%= form.label :journal_entry %>
     <%= form.rich_textarea :journal_entry %>
+
   </div>
   <div>
     <%= form.submit %>
   </div>
+<% end %>
+
+<%= turbo_frame_tag "active_trackers" do %>
+  <%= link_to "Manage Trackers", active_trackers_path %>
+  <%#= render "active_trackers" %>
 <% end %>
