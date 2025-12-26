@@ -1,11 +1,15 @@
 <% content_for :title, "New active tracker" %>
 
-<h1>New active tracker</h1>
+<%= turbo_frame_tag "new_active_tracker" do %>
+  <h1>New active tracker</h1>
 
-<%= render "form", active_tracker: @active_tracker %>
+  <%= render "form", active_tracker: @active_tracker %>
+<% end %>
+
+
 
 <br>
 
 <div>
-  <%= link_to "Back to active trackers", active_trackers_path %>
+  <%#= link_to "Back to active trackers", active_trackers_path %>
 </div>

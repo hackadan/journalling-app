@@ -1,0 +1,6 @@
+<%= turbo_stream.replace "new_active_tracker" do %>
+  <%= turbo_frame_tag "new_active_tracker",
+                      src: new_entry_active_tracker_path(@entry.id)%>
+<% end %>
+
+<% turbo_stream.remove("active_tracker_#{@active_tracker.registered_tracker.id}") %>

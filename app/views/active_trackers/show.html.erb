@@ -1,10 +1,13 @@
 <p style="color: green"><%= notice %></p>
 
-<%= render @active_tracker %>
+<%= turbo_frame_tag "active_tracker_#{@active_tracker.registered_tracker.id}" do %>
+<%= @active_tracker.registered_tracker.keyword %>
+  <%= button_to "Destroy this active tracker", entry_active_tracker_path(@entry, @active_tracker), method: :delete %>
 
-<div>
-  <%= link_to "Edit this active tracker", edit_active_tracker_path(@active_tracker) %> |
-  <%= link_to "Back to active trackers", active_trackers_path %>
+<% end %>
 
-  <%= button_to "Destroy this active tracker", @active_tracker, method: :delete %>
-</div>
+<!--<div>-->
+<!--  <%#= link_to "Edit this active tracker", edit_active_tracker_path(@active_tracker) %> |-->
+  <%#= link_to "Back to active trackers", entry_active_trackers_path %>
+
+<!--</div>-->

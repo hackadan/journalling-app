@@ -15,7 +15,5 @@
   </div>
 <% end %>
 
-<%= turbo_frame_tag "active_trackers" do %>
-  <%= link_to "Manage Trackers", active_trackers_path %>
-  <%#= render "active_trackers" %>
+<%= turbo_frame_tag "active_trackers", src: entry_active_trackers_path(entry.id) do %>
 <% end %>

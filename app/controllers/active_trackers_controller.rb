@@ -1,5 +1,9 @@
 class ActiveTrackersController < ApplicationController
   before_action :set_active_tracker, only: %i[ show edit update destroy ]
+  before_action :set_entry, only: %i[ index show destroy new create ]
+  before_action :set_available_registered_trackers, only: %i[ new create edit update ]
+  before_action :set_active_trackers, only: %i[ create destroy ]
+
 
   # GET /active_trackers or /active_trackers.json
   def index
@@ -14,7 +18,7 @@ class ActiveTrackersController < ApplicationController
 
   # GET /active_trackers/new
   def new
-    @active_tracker = ActiveTracker.new
+    @active_tracker = @entry.active_trackers.build
   end
 
   # GET /active_trackers/1/edit
@@ -23,16 +27,16 @@ class ActiveTrackersController < ApplicationController
 
   # POST /active_trackers or /active_trackers.json
   def create
-    @active_tracker = ActiveTracker.new(active_tracker_params)
+    @active_tracker = @entry.active_trackers.build(active_tracker_params)
 
-    respond_to do |format|
-      if @active_tracker.save
-        format.html { redirect_to @active_tracker, notice: "Active tracker was successfully created." }
-        format.json { render :show, status: :created, location: @active_tracker }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @active_tracker.errors, status: :unprocessable_entity }
+    if @active_tracker.save
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to @entry }
       end
+    else
+      set_available_registered_trackers
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -52,11 +56,12 @@ class ActiveTrackersController < ApplicationController
   # DELETE /active_trackers/1 or /active_trackers/1.json
   def destroy
     @active_tracker.destroy!
-
     respond_to do |format|
-      format.html { redirect_to active_trackers_path, notice: "Active tracker was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      format.turbo_stream
+      format.html { redirect_to @entry }
     end
+    # render turbo_stream: turbo_stream.remove("active_tracker_#{@active_tracker.registered_tracker.id}")
+
   end
 
   private
@@ -65,8 +70,29 @@ class ActiveTrackersController < ApplicationController
       @active_tracker = ActiveTracker.find(params.expect(:id))
     end
 
+    def set_entry
+      @entry = Entry.find(params.expect(:entry_id))
+    end
+
     # Only allow a list of trusted parameters through.
     def active_tracker_params
-      params.expect(active_tracker: [ :value, :registered_tracker_id, :entry_id ])
+      params.expect(active_tracker: [ :value, :registered_tracker_id ])
     end
+
+    def set_active_trackers
+      @active_trackers = @entry.active_trackers.includes(:registered_tracker)
+    end
+
+    def set_available_registered_trackers
+      used_ids = @entry.active_trackers
+                       .where.not(id: @active_tracker&.id)
+                       .pluck(:registered_tracker_id)
+
+
+      @available_registered_trackers =
+        RegisteredTracker
+          .where.not(id: used_ids)
+          .or(RegisteredTracker.where(id: @active_tracker&.registered_tracker_id))
+          .order(:keyword)
+      end
 end

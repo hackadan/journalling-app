@@ -1,4 +1,4 @@
-<%= form_with(model: active_tracker) do |form| %>
+<%= form_with(model: [@entry, active_tracker]) do |form| %>
   <% if active_tracker.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(active_tracker.errors.count, "error") %> prohibited this active_tracker from being saved:</h2>
@@ -12,10 +12,15 @@
   <% end %>
 
   <%= form.label :registered_tracker_id %>
-  <%= form.collection_select :registered_tracker_id, RegisteredTracker.order(:keyword), :id, :keyword %>
+  <%= form.collection_select :registered_tracker_id,
+                             @available_registered_trackers,
+                             :id,
+                             :keyword,
+                             prompt: "Select a tracker" %>
 
-  <%= form.label :entry_id %>
-  <%= form.collection_select :entry_id, Entry.order(:created_at), :id, :created_at %>
+
+  <%#= form.label :entry_id %>
+  <%#= form.collection_select :entry_id, Entry.order(:created_at), :id, :created_at %>
 
   <%= form.label :value %>
   <%= form.number_field :value %>

@@ -1,0 +1,10 @@
+<%= turbo_frame_tag "active_trackers" do %>
+  <h1>Active trackers</h1>
+
+  <div id="active_trackers_list">
+    <% active_trackers.each do |active_tracker| %>
+      <%= turbo_frame_tag "active_tracker_#{active_tracker.registered_tracker.id}",
+                          src: entry_active_tracker_path(entry, active_tracker) %>
+    <% end %>
+  </div>
+<% end %>

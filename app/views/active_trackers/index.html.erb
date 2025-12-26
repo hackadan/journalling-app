@@ -2,16 +2,25 @@
 
 <% content_for :title, "Active trackers" %>
 
+<%= turbo_frame_tag "active_trackers" do %>
 <h1>Active trackers</h1>
 
-<div id="active_trackers">
+<div id="active_trackers_list">
   <% @active_trackers.each do |active_tracker| %>
-    <%= render active_tracker %>
-    <p>
-      <%= link_to "#{active_tracker.entry.created_at}, #{active_tracker.registered_tracker.keyword}", active_tracker %>
-    </p>
+    <%= turbo_frame_tag "active_tracker_#{active_tracker.registered_tracker.id}", src: entry_active_tracker_path(@entry.id, active_tracker.id) do %>
+    <% end %>
+
+<!--    <p>-->
+      <%#= active_tracker.registered_tracker.keyword %>
+      <%#= link_to "#{active_tracker.registered_tracker.keyword}", active_tracker %>
+<!--    </p>-->
   <% end %>
 </div>
 
-<%= link_to "New active tracker", new_active_tracker_path %>
-  <%= link_to "Back to journal entries", entries_path %>
+  <%= turbo_frame_tag "new_active_tracker", src: new_entry_active_tracker_path(@entry.id) do %>
+  <% end %>
+
+  <% end %>
+
+<%#= link_to "New active tracker", new_active_tracker_path %>
+  <%#= link_to "Back to journal entries", entries_path %>

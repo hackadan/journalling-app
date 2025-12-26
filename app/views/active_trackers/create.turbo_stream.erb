@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "new_active_tracker", src: new_entry_active_tracker_path(@entry.id) do %>
+
+<% end %>
+
+<%= turbo_stream.replace "active_trackers" do %>
+  <%= render "active_trackers/list",
+             entry: @entry,
+             active_trackers: @active_trackers %>
+<% end %>
